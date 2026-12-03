@@ -38,3 +38,18 @@ To Do
 * Consider creating xl.get using the readxl package to read .xls and .xlsx Excel files
 * In impute.transcan, sense if a variable in data is not a factor whereas it was treated as a factor during aregImpute; it should be converted to factor before the line v[sub] <- ... levels(as.integer...)) is run
 
+<!-- fork-validation: start -->
+## Original vs. modified validation
+
+Same inputs in separate R processes on a Ryzen 5 5600 with R 4.1.2. Synthetic inputs use seed 20261203. Timings are medians of three elapsed calls after one warm-up, in milliseconds. CPU worker counts are shown in the column headings. Extremely short timings are sensitive to call overhead.
+
+Times cover the original R rcorr wrapper linked to each compiled Fortran kernel. The host ran R 4.1.2, so Hmisc's full package (which requires R 4.2+) was outside this check.
+
+| Input | Original 1 | Modified 1 | Modified 8 | Result |
+| --- | ---: | ---: | ---: | --- |
+| swiss, 47 x 6, Pearson | 0.182 | 0.247 | 0.573 | Identical |
+| 700 x 96, 5% NA, Pearson | 29.86 | 22.43 | 6.310 | Identical |
+| 1200 x 128, integer ties and 10% NA, Spearman | 965.14 | 965.03 | 163.51 | Identical |
+
+Results matched in all 3 cases. Equality checks cover return values, attributes and warning messages. Numeric comparisons allow a relative tolerance of 1e-12 when values are not identical.
+<!-- fork-validation: end -->

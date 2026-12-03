@@ -19,7 +19,10 @@ subroutine rcorr(xx, n, p, itype, dmat, npair, x, y, rx, ry, work, iwork)
   
     dmat = 1.0e50_real64
 
-    ! Loop through each pair of variables
+    ! Each thread owns the scratch arrays used to filter and rank a pair.
+    !$omp parallel do default(none) schedule(dynamic) &
+    !$omp shared(xx, n, p, itype, dmat, npair) &
+    !$omp private(j, m, nna, x, y, rx, ry, work, iwork, meanx, meany, vx, vy, xyn)
     do i = 1, p
       dmat(i, i)  = 1e0_real64
       npair(i, i) = count(xx(:, i) < nab)
@@ -52,6 +55,8 @@ subroutine rcorr(xx, n, p, itype, dmat, npair, x, y, rx, ry, work, iwork)
       end do
     end do
   
+    !$omp end parallel do
+
     ! Finish symmetric matrices
     do i = 1, p
       do j = i + 1, p

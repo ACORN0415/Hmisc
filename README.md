@@ -1,3 +1,19 @@
+# Hmisc
+
+## Performance work in this fork
+
+Based on the CRAN Git mirror of Hmisc 5.3-1. Set `OMP_NUM_THREADS=8` before starting R with an OpenMP-enabled build. The R wrapper and Fortran kernel were tested separately because the benchmark host ran R 4.1.2 and this package requires R 4.2 or later.
+
+**Benchmark.** Spearman, 2,000 rows and 192 variables. Warm elapsed time was measured three times on a
+Ryzen 5 5600 host. Median time went from 4.234 s to 0.5816 s
+with 8 worker(s) in the measured configuration.
+
+```sh
+git clone --branch rcorr-openmp https://github.com/ACORN0415/Hmisc.git
+cd Hmisc
+R CMD INSTALL .
+```
+
 Hmisc
 =====
 

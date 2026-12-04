@@ -53,3 +53,9 @@ Times cover the original R rcorr wrapper linked to each compiled Fortran kernel.
 
 Results matched in all 3 cases. Equality checks cover return values, attributes and warning messages. Numeric comparisons allow a relative tolerance of 1e-12 when values are not identical.
 <!-- fork-validation: end -->
+
+## Expanded optimization
+
+Complete columns reuse their ranks, means and sums of squares. Incomplete pairs retain pairwise deletion. With eight threads, the 1,600 × 160 complete Spearman case went from 339.3 ms to 10.3 ms. Verified with the full package installed on R 4.4.3.
+
+[Project benchmarks](https://github.com/ACORN0415/r-package-performance#확장-검증)

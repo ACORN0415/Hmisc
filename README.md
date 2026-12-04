@@ -1,5 +1,7 @@
 # Hmisc
 
+[한국어](README.ko.md)
+
 ## Performance work in this fork
 
 Based on the CRAN Git mirror of Hmisc 5.3-1. Set `OMP_NUM_THREADS=8` before starting R with an OpenMP-enabled build. The R wrapper and Fortran kernel were tested separately because the benchmark host ran R 4.1.2 and this package requires R 4.2 or later.
@@ -58,4 +60,4 @@ Results matched in all 3 cases. Equality checks cover return values, attributes 
 
 Complete columns reuse their ranks, means and sums of squares. Incomplete pairs retain pairwise deletion. With eight threads, the 1,600 × 160 complete Spearman case went from 339.3 ms to 10.3 ms. Verified with the full package installed on R 4.4.3.
 
-[Project benchmarks](https://github.com/ACORN0415/r-package-performance#확장-검증)
+[Project benchmarks](https://github.com/ACORN0415/r-package-performance#expanded-validation)
